@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>PIJON0</title>
+<script>
+    function getPersonInfo(){
+        var name = document.getElementById('name').value;
+        var ajaxRequest = new XMLHttpRequest();
+            ajaxRequest.onreadystatechange = function(){
+                if(ajaxRequest.readyState === 4){
+                    if(ajaxRequest.status === 200){
+                    var person = JSON.parse(ajaxRequest.responseText);
+                    document.getElementById('birthYear').value = person.birthYear;
+                    document.getElementById('about').value = person.about;
+                }
+                }
+            };
+            ajaxRequest.open('GET', 'http://localhost:9080/SimpleRestMapData/people/' + name);
+            ajaxRequest.send();
+}
+
+    function setPersonInfo(){
+        var name = document.getElementById('name').value;
+        var about = document.getElementById('about').value;
+        var birthYear = document.getElementById('birthYear').value;
+        var postData = 'name=' + name;
+            postData += '&about=' + encodeURIComponent(about);
+            postData += '&birthYear=' + birthYear;
+        var ajaxRequest = new XMLHttpRequest();
+            ajaxRequest.open('POST', 'http://localhost:9080/SimpleRestMapData/people/' + name);
+            ajaxRequest.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+            ajaxRequest.send(postData);
+}
+</script>
+</head>
+<body>
+    <h1>PIJON0b</h1>
+	<p>(Person Info in JavaScript Object Notation)</p>
+	
+        <div id="login">
+            <p>Names: <input type="text" value="Ada" id="name" /></p>
+            <p>Password: <input type="password" id="password" /></p>
+            <p><button type="button" onclick="login()">Login</button></p>
+	</div>
+        <div id="content" style="display:none">
+                	<p><input type="text" value="Ada" id="name_1"><button type="button" onclick="getPersonInfo()">Get</button></p>
+                        <p>Birth year:</p>
+                        <input type="text" id="birthYear">
+                        <p>About:</p>
+                        <textarea id="about"></textarea>
+                        <p><button type="button" onclick="setPersonInfo()">Save</button></p>
+
+                </div>
+        
+<!--        <p><input type="text" value="Ada" id="name_1"><button type="button" onclick="getPersonInfo()">Get</button></p>
+	<p>Birth year:</p>
+	<input type="text" id="birthYear">
+	<p>About:</p>
+	<textarea id="about"></textarea>
+	<p><button type="button" onclick="setPersonInfo()">Save</button></p>-->
+        
+      
+                
+        <script src="js/proc.js"></script>
+</body>
+</html>

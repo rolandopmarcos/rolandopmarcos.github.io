@@ -1,0 +1,12 @@
+*.log
+node_modules/
+.env
+
+/MyPortfolioPageDynamic/target/
+/PIJON/target/
+/PIJONClientAppJSF/target/
+/TestProj/target/
+/TestMavenJak9/target/
+/PIJONClient2AppJSF/target/
+/PIJONJak91Tom10/target/
+/PIJON-Jakarta91Tomcat10/target/

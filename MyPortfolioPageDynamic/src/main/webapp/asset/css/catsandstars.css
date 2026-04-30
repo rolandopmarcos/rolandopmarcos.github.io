@@ -1,0 +1,28 @@
+p {
+  font-weight: bold;
+  font-size: 1.5em;
+  color: white;
+  text-shadow: 0.07em 0.07em 0.05em black;
+  background-image: none;
+  background-color: transparent;
+}
+
+div {
+  /*background-image: url("../../Img/mdnlogo.jpg");*/
+  background-image: url("../../Img/20250513_OHR.TorresChile_EN-US6814348961_UHD_bing.jpg");
+}
+
+.cats-and-stars {
+background-image:   url("../../Img/catpic.jpg"),
+    url("../../Img/wrox_logo.gif");
+    
+background-color: transparent;
+
+
+
+
+  
+ 
+
+}
+

@@ -106,16 +106,23 @@ function sendMail() {
 //    const file = urlParams.get('file');
 //    const body = urlParams.get('body');
 //    
-    const email = document.getElementById('inputEmail').value;
-    const password = document.getElementById('inputPassword').value;
+    //const email = document.getElementById('inputEmail').value;
+    const to = document.getElementById('inputEmail').value; //"rolandopmarcos@outlook.com"; // fixed recipient
+   
+
+   // const password = document.getElementById('inputPassword').value;
 //    const file = document.getElementById('inputFile').value;
     const subject = document.getElementById('inputSubject').value;
     const body = document.getElementById('inputBody').value;
-    var link = "mailto:" + email + 
-               "?subject=" + encodeURIComponent(subject) +
-               "&body=" + encodeURIComponent(body);
-    //alert(link);
-    document.location.href = link;
+
+    
+    window.location.href = "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+
+
+//    var link = "mailto:" + email + 
+//               "?subject=" + encodeURIComponent(subject) +
+//               "&body=" + encodeURIComponent(body);
+//    document.location.href = link;
     
 //       + 
 //               "&file=" + encodeURIComponent(file);

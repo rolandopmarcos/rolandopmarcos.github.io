@@ -1,0 +1,57 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<!-- <html   xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://java.sun.com/jsf/html"
+    xmlns:f="http://java.sun.com/jsf/core">-->
+<html     
+    xmlns="http://www.w3.org/1999/xhtml"
+    xmlns:h="http://xmlns.jcp.org/jsf/html"
+    xmlns:f="http://xmlns.jcp.org/jsf/core">
+
+    
+      
+    <h:head>
+        <h:outputStylesheet library="css" name="default.css"/>
+        <title>PIJON-Facelet</title>
+        
+    </h:head>
+    <h:body>
+    <h2>PIJON</h2>
+        <p>(Person Information in JavaScript Object Notation)</p>
+        
+        <h:form id="personInfo">
+            <p>
+                <h:outputLabel value="Enter Name: " for="name"/>
+                <h:inputText id="name"
+                             title="Enter Name:"
+                             value="#{person3Bean.name}">
+                </h:inputText>
+                <h:inputHidden id = "username" value="#{person3Bean.userName}"/>
+            </p>
+            <p>
+                <h:outputLabel value="Password  : " for="password"/>
+                <h:inputSecret id="password"
+                             title="Enter Password:"                                   
+                             value="#{person3Bean.password}" />  
+                <h:inputHidden id = "userpassword" value="#{person3Bean.userPassword}"/>
+            </p>            
+            
+            <p>
+                <h:inputHidden id = "navOutcome_hidden" value="#{person3Bean.navigationOutcome}"/>
+                <h:commandButton id="submit" value="Submit" action="#{person3Bean.eventAction()}"> 
+                    <f:ajax  listener="#{person3Bean.eventAjaxListener}" execute="@form" render="@form"/>
+                </h:commandButton>
+                <!--execute="@form" render="@form" #{person3Bean.eventAction()}-->
+                <h:commandButton id="addperson" value="New user" action="addinfo">                           
+                </h:commandButton>
+            </p>
+        
+        </h:form >
+        <!--<script src="j/proc.js"></script>-->
+        
+        <h:outputScript library="js" name="proc.js" target="head" />   
+        
+    </h:body>
+</html>

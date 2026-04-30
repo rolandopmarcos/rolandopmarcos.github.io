@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="4.0" xmlns="http://xmlns.jcp.org/xml/ns/javaee" 
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+         xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee 
+                             http://xmlns.jcp.org/xml/ns/javaee/web-app_4_0.xsd">
+    
+
+
+<!--            
+    <context-param>
+        <param-name>javax.faces.PROJECT_STAGE</param-name>
+        <param-value>Development</param-value>
+    </context-param>
+    <context-param>
+       <param-name>javax.faces.STATE_SAVING_METHOD</param-name>
+       <param-value>client</param-value> 
+   </context-param>
+   
+   
+   
+    <servlet>
+        <servlet-name>Faces Servlet</servlet-name>
+        <servlet-class>javax.faces.webapp.FacesServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>Faces Servlet</servlet-name>
+        <url-pattern>*.xhtml</url-pattern>
+    </servlet-mapping>
+   -->
+        <context-param>
+        <param-name>javax.faces.PROJECT_STAGE</param-name>
+        <param-value>Development</param-value>
+    </context-param>
+    <servlet>
+        <servlet-name>Faces Servlet</servlet-name>
+        <servlet-class>javax.faces.webapp.FacesServlet</servlet-class>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>Faces Servlet</servlet-name>
+        <url-pattern>/faces/*</url-pattern>
+    </servlet-mapping>
+      
+    <session-config>
+        <session-timeout>
+            30
+        </session-timeout>
+    </session-config>
+    
+<!--    <servlet>
+        <servlet-name>PersonServelet</servlet-name>
+        <servlet-class>SimpleRestMapData.PersonServelet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>PersonServelet</servlet-name>
+        <url-pattern>/people/*</url-pattern>
+    </servlet-mapping>-->
+    
+<!--    <servlet>
+        <servlet-name>AuthServlet</servlet-name>
+        <servlet-class>SimpleRestMapData.AuthServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>AuthServlet</servlet-name>
+        <url-pattern>/Auth</url-pattern>
+    </servlet-mapping>-->
+        
+<!--    
+    <servlet>
+        <servlet-name>PostsServlet</servlet-name>
+        <servlet-class>SimpleRestDB.PostsServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>PostsServlet</servlet-name>
+        <url-pattern>/posts</url-pattern>
+    </servlet-mapping>
+    -->
+    
+    <welcome-file-list>
+        <!--<welcome-file>faces/index.xhtml</welcome-file>-->
+        <welcome-file>faces/index_4.xhtml</welcome-file>
+        <!--<welcome-file>faces/index.xhtml</welcome-file>-->
+<!--        <welcome-file>faces/todolist.xhtml</welcome-file>
+        <welcome-file>faces/beanhello.xhtml</welcome-file>-->
+        
+    </welcome-file-list>
+    
+    <context-param>
+         <param-name>javax.faces.CONFIG_FILES</param-name>
+         <param-value>/WEB-INF/faces-config.xml</param-value>
+     </context-param>
+<!--     <listener>
+         <listener-class>org.jboss.weld.servlet.Listener</listener-class>
+     </listener>-->
+<!--     <listener>
+   <listener-class>org.jboss.weld.environment.servlet.Listener</listener-class>
+</listener>-->
+     
+     
+<!--     <context-param>
+         <param-name>org.jboss.weld.environment.servlet.BeanManagerLookupStrategy</param-name>
+         <param-value>org.jboss.weld.environment.servlet.SimpleBeanManagerLookupStrategy</param-value>
+     </context-param>-->
+     
+     
+</web-app>

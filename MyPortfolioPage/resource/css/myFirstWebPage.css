@@ -5,7 +5,7 @@ body, html {
 }
 
 * {
-  box-sizing: border-box;
+  box-sizing:  border-box;
 } 
 ul {
      list-style-type: square
@@ -29,7 +29,7 @@ ul {
  font-style: normal;
  font-size: larger;
  font: 'bolder';
- position: static;
+ position: static ;
        
   }
 
@@ -79,17 +79,20 @@ ul {
 /*  font-weight: bold;
   font-size: 80px;*/
   border:  10px solid  #f1f1f1;
-  position: fixed;
-  top:  0%;
-  left:  71%;
-  /*transform: translate(-50%, -50%);*/
-  /*z-index: 2;*/
+  position:  fixed ;
+/*  transform: translate(-50%, -50%);
+  z-index: 2;*/
   padding: 20px;
   /*text-align: center;*/
   /*width: 100%;height: 20%;*/
   max-width:1400px;
   margin: 0;
-  
+  top: 7px;
+ left: 940px;
+ right: 7px;
+ bottom: 490px;
+  resize:   none; 
+  object-fit:  cover;
 }
 
 /* Position text in the middle of the page/image */

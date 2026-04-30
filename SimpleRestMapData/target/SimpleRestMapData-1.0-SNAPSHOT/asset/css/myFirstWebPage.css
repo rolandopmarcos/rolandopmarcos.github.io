@@ -1,0 +1,81 @@
+body, html {
+  height: 100%;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+} 
+ul {
+     list-style-type: square
+ }
+
+ h2 {
+ color: red;
+ }
+  /*class selection*/
+ .c_head{
+ font-family: cursive;
+ color: blue; /*override the blue color*/
+ font-style: italic;
+ font-size: larger;
+ font: 'bolder'
+   
+  }
+
+
+ /*id selection*/
+ #i_head{
+ color: red;
+ 
+ }
+
+ /*element selection*/
+/* p {
+ font-variant:   small-caps;
+ 
+ color: orange; override the blue color
+ font-size: medium;
+ font: 'bold'
+ 
+ }*/
+
+.p_font {
+    font-variant: small-caps;
+    font-style: italic;
+    font-size: smaller
+    
+    
+}
+
+.bg-image {
+  /* Full height */
+  height: 50%; 
+  
+  /* Center and scale the image nicely */
+  background-position: center;
+  background-repeat: repeat;
+  background-size: auto;
+  
+}
+/* Images used */
+.img1 { background-image: url("../../Img/desert_pic.jpg"); }
+
+span[pos_id] { /* select 'span' with attribute 'my_id' */
+color: green;
+font-weight: normal;
+font-size: small
+}
+span[my_id=pos_span] { /* select 'span' with attribute 'my_id = m_span' */
+color: green;
+font-weight: bolder;
+font-style: normal
+}
+span[my_id=m_span2] { /* select 'span' with attribute 'my_id = m_span2' */
+color: blue;
+font-weight: bold;
+font-style: italic
+}
+
+.w3-container-default, .w3-container-primary, .w3-container-success,.w3-container-info .w3-container,.w3-panel{padding:0.01em 16px}

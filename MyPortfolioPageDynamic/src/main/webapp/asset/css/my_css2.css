@@ -1,0 +1,20 @@
+ /* asset/css/my_css 2.css */
+
+ /*element selection*/
+ h3 {
+ color: blue;
+ }
+
+
+ /*class selection*/
+ .c_head{
+ font-family: cursive;
+ color: orange;
+ }
+
+
+ /*id selection*/
+ #i_head{
+ font-variant: small-caps;
+ color: red;
+ }

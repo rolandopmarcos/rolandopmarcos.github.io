@@ -1,0 +1,95 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+      <!-- comment --> 
+    
+    <h:head>
+        <title>Facelet Title</title>
+    </h:head>
+    <h:body>
+        <h2>PIJONsenior</h2>
+        <p>(Person Information in JavaScript Object Notation)</p>
+        
+        <h:form id="personInfo">
+            <p>
+                <h:outputLabel value="Enter Name: " for="inputName"/>
+                <h:inputText id="inputName"
+                             title="Enter Name:"
+                             value="#{person3Bean.name}"/>
+                                
+            </p>
+            <p>
+            <h:outputLabel value="Password  : " for="inputPassword"/>
+                <h:inputSecret id="inputPassword"
+                             title="Enter Password:"                                   
+                             value="#{person3Bean.password}"/>  
+            </p>
+            
+            <h:commandButton id="login" value="Login" > 
+                <f:ajax event="click" render="result"/>
+                <!--<f:ajax event="click" execute="userNo" render="result"/>-->
+                <!--<f:ajax event="click" render="errormessage" onerror="handlemyajaxerror"/>-->
+
+               </h:commandButton>
+            
+            <p>
+                <h:outputText id="result" value="#{person3Bean.response}" />
+            </p>
+            
+<!--            <h:outputFormat value="Hello, {0}! You are visitor number {1} to the page.">
+    <f:param value="#{hello.name}" />
+    <f:param value="#{bean.numVisitor}"/>
+</h:outputFormat>-->
+            
+            <div id="content" style="display:block">
+            <p>
+                <h:outputLabel value="Enter Name: " for="inputName1"/>
+                <h:inputText id="inputName1"
+                             title="Enter Name:"
+                             value="#{person3Bean.name}"/>
+                                
+             
+                <h:commandButton id="getInfo" value="Get" action="getPersonInfo()"> 
+               </h:commandButton>
+            </p>
+
+            <p>
+               <h:outputLabel value="Birth Year  : " for="inputBirthYear"/>
+                <h:inputText id="inputBirthYear"
+                             title="Birth Year:"                                   
+                             value="#{person3Bean.birthYear}"/>  
+            </p>
+            <p>
+               <h:outputLabel value="About  : " for="inputAbout"/>
+                <h:inputTextarea id="inputAbout"
+                             title="About:"                                   
+                             value="#{person3Bean.about}"/>  
+            </p>
+            <p>
+                <h:commandButton id="saveInfo" value="Save" action="setPersonInfo()"> 
+               </h:commandButton>
+             </p>
+            </div>
+            
+        <p>
+                <h:panelGroup layout="block" id="outputGroup">
+                    <h:outputText id="result" style="color:blue"
+                                  value="#{person3Bean.response}" 
+                                  rendered="#{!facesContext.validationFailed}"/>
+                    <h:message id="errors1" 
+                               showSummary="true" 
+                               showDetail="false"
+                               style="color: #d20005;
+                               font-family: 'New Century Schoolbook', serif;
+                               font-style: oblique;
+                               text-decoration: overline" 
+                               for="login"/>
+                </h:panelGroup>
+            </p>    
+        </h:form >
+        <script src="js/proc.js"></script>
+    </h:body>
+</html>

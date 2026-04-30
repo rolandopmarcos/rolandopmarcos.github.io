@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>PIJON</title>
+		
+		<script>
+		
+			var name;
+                        var name_1;
+		
+			function login(){
+				name = document.getElementById('name').value;
+                                
+				
+				var password = document.getElementById('password').value;
+				document.getElementById('password').value = '';
+				
+				var authString = name + ':' + password;
+//                                
+				var encodedAuth = btoa(authString);
+                                
+				var authHeader = 'Basic ' + encodedAuth;
+				var ajaxRequest = new XMLHttpRequest();
+				
+				ajaxRequest.open('POST', 'http://localhost:9080/SimpleRestMapData/Auth');
+				
+				ajaxRequest.setRequestHeader("authorization", authHeader);
+				ajaxRequest.send();
+                                ajaxRequest.onreadystatechange = function(){
+                                    	if(ajaxRequest.readyState === 4){
+                                                
+						if(ajaxRequest.status === 200){
+							token = ajaxRequest.responseText;
+							getPersonInfo();
+						}
+                                                else if(ajaxRequest.status === 401){
+							alert('Login failed! Try again.');
+                                                    }
+					}			
+				};
+			}
+                        
+                        
+		
+			function getPersonInfo(){
+                                //name_1 = name;
+                                var name_1 = document.getElementById('name_1').value;
+                                var name = document.getElementById('name').value;
+				
+				var encodedAuth = btoa(token);
+				var authHeader = 'Bearer ' + encodedAuth;
+//				alert('getPersonInfo(in) 1 token ' + token);
+				var ajaxRequest = new XMLHttpRequest();
+  				
+				
+				ajaxRequest.open('GET', 'http://localhost:9080/SimpleRestMapData/people/' + name_1);
+                                //alert(name + ' ' + name_1);
+				ajaxRequest.setRequestHeader("authorization", authHeader);
+				ajaxRequest.send();
+                                
+                                ajaxRequest.onreadystatechange = function(){
+					if(ajaxRequest.readyState === 4){
+						if(ajaxRequest.status === 200){
+  //                                                      alert('ajaxRequest.status restext ' + ajaxRequest.responseText);
+							var person = JSON.parse(ajaxRequest.responseText);
+							document.getElementById('birthYear').value = person.birthYear;
+							document.getElementById('about').value = person.about;
+							
+							// hide login, show content
+							document.getElementById('login').style.display = 'none';
+							document.getElementById('content').style.display = 'block';
+						}
+                                                
+					}			
+				};
+			}
+			
+			function setPersonInfo(){
+				var about = document.getElementById('about').value;
+				var birthYear = document.getElementById('birthYear').value;
+//				alert('encodeURIComponent(about) ' + encodeURIComponent(about)); 
+				var postData = 'name=' + name;
+				postData += '&about=' + encodeURIComponent(about);
+				postData += '&birthYear=' + birthYear;
+//				alert('token ' + token);
+//				var encodedAuth = btoa(token);
+//				var authHeader = 'Bearer ' + encodedAuth;
+				var authHeader = 'Bearer ' + token;
+  				
+  				
+				var ajaxRequest = new XMLHttpRequest();
+				
+				ajaxRequest.open('POST', 'http://localhost:9080/SimpleRestMapData/people/' + name);
+                                
+				ajaxRequest.setRequestHeader("authorization", authHeader);
+                                ajaxRequest.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
+                                ajaxRequest.send(postData);
+                                ajaxRequest.onreadystatechange = function(){
+					if(ajaxRequest.readyState === 4){
+  //                                          alert('ajaxRequest.status responseText ' +  ajaxRequest.status + ' ' + ajaxRequest.responseText);
+                                                //check if token exists
+                                                
+						if(ajaxRequest.status !== 200){
+							
+							// hide content, show login
+							document.getElementById('content').style.display = 'none';
+							document.getElementById('login').style.display = 'block';
+						}
+						
+					}			
+				};
+                                
+			}
+		</script>
+	</head>
+	<body>
+		<h1>PIJON</h1>
+		<p>(Person Info in JavaScript Object Notation)</p>
+		
+		<div id="login">
+			<p>Name: <input type="text" value="Ada" id="name" /></p>
+			<p>Password: <input type="password" id="password" /></p>
+			<p><button type="button" onclick="login()">Login</button></p>
+		</div>
+		
+<!--		<div id="content" style="display:none">
+			<p>Birth year:</p>
+			<input type="text" id="birthYear">
+			<p>About:</p>
+			<textarea id="about"></textarea>
+			<p><button type="button" onclick="setPersonInfo()">Save</button></p>
+		</div>-->
+                
+                
+		<div id="content" style="display:none">
+                	<p><input type="text" value="Ada" id="name_1"><button type="button" onclick="getPersonInfo()">Get</button></p>
+                        <p>Birth year:</p>
+                        <input type="text" id="birthYear">
+                        <p>About:</p>
+                        <textarea id="about"></textarea>
+                        <p><button type="button" onclick="setPersonInfo()">Save</button></p>
+
+                </div>
+	<script src="js/proc.js"></script>	
+	</body>
+</html>

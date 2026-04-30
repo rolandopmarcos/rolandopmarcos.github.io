@@ -1,0 +1,43 @@
+ /* asset/css/my_css4.css */
+
+ /*class selection*/
+ .c_head{
+ font-family: cursive;
+ color: orange; /*override the blue color*/
+ }
+
+
+ /*id selection*/
+ #i_head{
+ color: red;
+ }
+
+ /*element selection*/
+ p {
+ font-variant: small-caps;
+ color: blue;
+ }
+
+
+
+ /*element selection*/
+ p {
+ color: green;
+ }
+ 
+ /*attribute selection*/
+span[my_id] { /* select 'span' with attribute 'my_id' */
+color: green;
+font-weight: normal;
+font-size: small
+}
+span[my_id=m_span] { /* select 'span' with attribute 'my_id = m_span' */
+color: red;
+font-weight: bolder;
+font-style: italic
+}
+span[my_id=m_span2] { /* select 'span' with attribute 'my_id = m_span2' */
+color: blue;
+font-weight: bold;
+font-style: italic
+}

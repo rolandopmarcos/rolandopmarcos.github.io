@@ -1,0 +1,100 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+      <!-- comment --> 
+    
+    <h:head>
+        <title>PIJON</title>
+    </h:head>
+    <h:body>
+        <h2>PIJON</h2>
+        <p>(Person Info in JavaScript Object Notation JSF)</p>
+        
+        <h:form id="personInfo">
+            
+            <div id="content" style="display:block">
+                <p>
+                <h:outputLabel value="Enter Name: " for="name"/>
+                <h:inputText id="name"
+                             title="Enter Name:"
+                             value="#{person3Bean.name}"/>
+                <h:inputHidden id = "username" value="#{person3Bean.userName}"/>
+                                
+                <h:commandButton id="getInfo" value="Get"  >  
+                    <f:ajax listener="#{person3Bean.handleAjax}" execute="@form" render="@form"/>
+                    
+                    
+                </h:commandButton>
+                <h:commandButton id="getNext" value="Next"  >  
+                    <f:ajax listener="#{person3Bean.handleAjax}" execute="@form" render="@form"/>
+                    
+                </h:commandButton>
+                <h:commandButton id="getPrev" value="Previous"  >  
+                    <f:ajax listener="#{person3Bean.handleAjax}" execute="@form" render="@form"/>
+                </h:commandButton>
+
+                </p>
+
+                <p>
+                    <h:outputLabel value="Birth Year  : " for="birthYear"/>
+                    <h:inputText id="birthYear"
+                             title="Birth Year:"                                   
+                             value="#{person3Bean.birthYear}"/>  
+                </p>
+                <p>
+                    <h:outputLabel value="About  : " for="about"/>
+                    <h:inputTextarea id="about"
+                             title="About:"                                   
+                             value="#{person3Bean.about}"/>  
+                </p>
+                <p>
+                    <h:outputLabel value="Password  : " for="password"/>
+                    <h:inputText id="password" readonly= "true"
+                             title="Password:"                                   
+                             value="#{person3Bean.password}"/>  
+                    <h:inputHidden id = "userpassword" value="#{person3Bean.userPassword}"/>
+                </p>
+                
+                
+                
+                <p>
+                    <h:commandButton id="saveInfo" value="Save" > 
+                    <f:ajax listener="#{person3Bean.handleAjax}" execute="@form" render="@form"/>
+                    </h:commandButton>
+                </p>
+                <p>
+                    <h:commandButton id="removeInfo" value="Delete" > 
+                    <f:ajax listener="#{person3Bean.handleAjax}" execute="@form" render="@all"/>
+                    </h:commandButton>
+                </p>
+                <p>
+                <h:commandButton id="logout" value="Logout" action="index_4"> 
+                    <f:ajax listener="#{person3Bean.handleAjax}" execute="@form" render="result"/>
+               </h:commandButton>
+                </p>
+                <p>
+                    <h:panelGroup layout="block" id="outputGroup">
+                    <h:outputText id="result" style="color:blue" 
+                                  value="#{person3Bean.retMessage}" 
+                                  rendered="#{!facesContext.validationFailed}"/>
+                    <h:message id="errors1" 
+                               showSummary="true" 
+                               showDetail="false"
+                               style="color: #d20005;
+                               font-family: 'New Century Schoolbook', serif;
+                               font-style: oblique;
+                               text-decoration: overline" 
+                               for="getInfo"/>
+                    </h:panelGroup>
+                </p>    
+        
+            </div>
+            
+            
+        </h:form >
+        <!--<script src="j/proc.js"></script>-->
+    </h:body>
+</html>
