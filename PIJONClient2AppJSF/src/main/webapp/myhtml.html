@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Post It App</title>
+        <link href="resource/css/bootstrap.min.css" rel="stylesheet">
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="stylesheet" type="text/css" href="resource/css/w3.css">
+        <link rel="stylesheet" type="text/css" href="resource/css/myFirstWebPage.css">
+        
+        
+        
+    </head>
+
+    <body  class="w3-light-grey bg-image imgDessert"  >
+        <div class="w3-content w3-margin-top"   >
+ 
+        <!-- The Grid -->        
+        <!--<div class="w3-row-padding">-->
+            <!--"w3-third"-->
+            <!-- Left Column --> 
+            <div class="w3-half ">                 
+                <div>
+<!--                    <Center>
+                    <p class="c_cust_header" > Welcome1, Thanks for viewing my portfolio 2026.</p> -->
+                    <h1>Welcome, Thanks for using Post It App site.</span> </h1>                        
+<!--                        <p > This site has been visited <%= pageCount %> times.</p>
+                    </Center>-->
+                </div>
+            </div>
+            <div class="w3-half ">  
+<!--                <div>
+                    <Center>
+                        Current Time: <%= java.util.Calendar.getInstance().getTime() %>;
+                    </Center>
+                </div>-->
+                            
+                <div class="w3-display-topright w3-container w3-text-white">
+                    <div class="w3-right-align">
+                        <img class="w3-text-white w3-right-align"
+                                src="resource\Img\star-transparent.gif"
+                                style="width:25%" alt="Avatar">
+                    </div>
+                    <div class="w3-display-bottomright w3-margin-right w3-right-align">
+                        <a class="c_head w3-text-white w3-right-align">Star Connect</a>
+                    </div>
+                                
+                </div>
+                        
+            </div>
+        <!--</div>--> 
+        <!-- The Grid -->
+        </div>        
+        <br/>
+     <!-- Page Container -->
+    <div class="w3-content  " style="max-width:1400px;">
+ 
+        <!-- The Grid -->
+        <div class="w3-row-padding">
+            <!--"w3-third"-->
+            <!-- Left Column --> 
+            <div class="w3-third">  
+                <div class="w3-transparent w3-text-grey w3-card-4">
+                    <div class="w3-display-container">
+                        <div class="w3-center">
+                            <img  src="resource\Img\circle-image-myportpic.png" style="width:70%;height:50%;" alt="Avatar">
+                        </div>
+                        
+                        <!--<img src="resource\Img\myPortfolioPic.jpg" style="width:100%" alt="Avatar">-->
+                        <div class="w3-display-bottomleft w3-container w3-text-white">
+                            <h3><b class="c_head w3-text-white">Rolando Marcos</b></h3>
+                            <!--<h3><b class="c_head w3-margin-right w3-large w3-text-white w3-text-bold ">Rolando Marcos</b></h3>-->                            
+                        </div>
+                    </div>
+                    <div class="w3-container ">
+                        <p><img  src="resource\Img\work-frame-blue.jpg" alt="Avatar"/>
+                            <b class="w3-margin-right w3-medium w3-text-white w3-text-bold">IT - Software Developer</b></p>
+                        <p><img  src="resource\Img\addr-frame-blue.jpg" alt="Avatar"/>
+                            <b class="w3-margin-right w3-medium w3-text-white w3-text-bold">4856 Old Sta. Mesa St.,  Metro Manila , Philippines</b></p>
+                        <p><img  src="resource\Img\email-frame-blue.jpg" alt="Avatar"/>
+                            <b class="w3-margin-right w3-medium w3-text-white w3-text-bold">rolandopmarcos@gmail.com</b></p>
+                        <p><img  src="resource\Img\phone-frame-blue.jpg" alt="Avatar" style="box-sizing: content-box;"/>
+                            <b class="w3-margin-right w3-medium w3-text-white w3-text-bold">+639694539576</b></p>
+                        <hr>
+                    </div>
+                    
+                </div>
+                <!--<center>-->
+                    <h4 class='c_head'> Professional Summary</h4>
+                    <div class='p_font'>
+                    <p> Experienced in developing and implementing software related in customer support and financial systems including giving the customers the necessary training appropriate.<p>
+                    <p> Worked with sales team in providing solutions to the requirements of our company’s both prospects and existing clients by creating prototypes and customized systems to fit to their requirements and needs.<p>
+                    <p> Technically trained for the company’s products to provide support to both our clients or clients’ customers and other team members.<p>
+                    </div>
+                <!--</center>-->
+                <!--</div>-->
+            <!-- End Left Column -->
+            </div>
+            
+            <!-- Right Column -->
+                        
+            
+            <!--<div class="bg-image img1">--> 
+            <div class="w3-twothird "> <!--w3-light-gray-->
+                <div class="w3-twothird ">
+                    <div class="w3-left-align" style="position: fixed">
+                        <h3>Login to App </h3>
+                        
+
+                        <div class="row">
+ 	                        
+ 	                        <div class="panel-body"> 
+		                        <form class="form-horizontal" role="form" id="userForm" >
+		                            <div class="form-group">
+			                            <label for="s_app" class="col-lg-4 col-sm-4 control-label">Choose App</label>
+			                            <div class="col-lg-6">
+                                            <select  class="form-control" id="s_app" name="s_app">
+                                                <option  value="s_useTheApp" >UseTheApp</option>
+                                                <option  value="s_personApp" >Person Master Data</option>
+                                                <option  value="s_thePageBookApp" >ThePageBook App</option>
+                                                <option  value="s_PostItApp" selected>Post It App</option>
+                                            </select>
+			                            </div>
+		                            </div>
+
+		                            <div class="form-group">
+			                            <label for="login" class="col-lg-4 col-sm-4 control-label">Login</label>
+			                            <div class="col-lg-8">
+				                            <input class="form-control" id="login" name="login" placeholder="Login" type="text">
+				                            <p class="help-block">Enter email (example@domain.com)</p>
+			                            </div>
+		                            </div>
+		                            <div class="form-group">
+			                            <label for="password" class="col-lg-4 control-label">Password</label>
+			                            <div class="col-lg-8">
+				                            <input class="form-control"  id="password" name="password" placeholder="Password" type="password">
+			                            </div>
+		                            </div>
+		                            <div class="form-group">
+		                                <div class="col-lg-offset-4 col-lg-8">
+			                                <div class="checkbox">
+				                            <label>
+					                        <input type="checkbox"> Remember me
+				                            </label>
+			                                </div>
+		                                </div>
+		                            </div>
+		                            <div class="form-group">
+			                            <div class="col-lg-offset-4 col-lg-8">
+			                                <button type="submit" id="b_danger" name="b_danger" onClick="validateLogin(event)" class="btn btn-danger" > Submit</button>
+                                            
+			                            </div>
+		                            </div>
+		                            <div class="form-group">
+			                            <div class="col-lg-offset-4 col-lg-8">
+			                                <button type="button" id="b_info" class="btn btn-info" >Create New Acct</button>
+			                            </div>
+		                            </div>
+                                    <p id="result"> </p>
+
+
+		                        </form>
+	                        </div> 
+	                    </div>
+                        </div> 
+	                    <hr>
+                    </div>
+                    <br/><br/>
+                    
+                <div class="w3-container  w3-margin-bottom " >    
+                    <div class="w3-display-container" >
+                    </div>
+                </div>
+                    
+            </div>  <!--<div class="w3-twothird ">-->
+                <!--</div>  class="w3-twothird ">-->
+            <div class="w3-third">
+                <div class="w3-transparent w3-text-grey  w3-right-align " >
+                        <!--<div class="btn btn-lg btn-warning dropdown-toggle" id='b_warning'>Shared Files</div>-->
+                        <br/><br/><br/><br/><br/><br/><br/>
+                        <a href="#sendMail" data-toggle="modal" class="btn btn-warning " style="position: fixed;top:25%;left: 89%;font-style:normal; font-size:medium; color : red;" >
+                                Send me Email
+                        </a>
+                        <div aria-hidden="true" role="dialog" tabindex="-1"  id="sendMail" class="modal fade">            
+                            <!--tabindex="-1"-->
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                            <button aria-hidden="true" data-dismiss="modal" class="close" type="button">&times;</button>
+                                            <h4 class="modal-title" >Send me Email </h4>
+                                    </div>
+                                    <div class="modal-body">
+                                        <!--actual form--> 
+                                        <form id=sendMailForm role="form"   method="get">
+                                            <!--action="SendMailPage.html"-->
+                                            <div class="form-group">
+                                                <label for="inputEmail">Email address</label>
+                                                <input class="form-control" id="inputEmail" placeholder="Enter email" type="email" name="email" 
+                                                       value="rolandopmarcos@gmail.com"  readonly = "readonly">
+                                                <!--<input id="h_inputEmail" type="hidden" name="h_email">-->
+                                                
+                                            </div>
+                                            <div class="form-group">
+<!--                                                <label for="inputFile">File input</label>
+                                                <input id="inputFile" type="file" name="file">-->
+                                                <!--<input id="h_inputFile" type="hidden" name="h_file">-->
+                                                <label for="inputSubject">Subject</label>
+                                                <input class="form-control" id="inputSubject" name="subject" value="Viewed your Portfolio page.">
+                                                
+                                                <p class="help-block">Type your message here.</p>
+                                                <textarea id="inputBody" rows="5" cols="70" name="body"></textarea>
+                                                <!--<input id="h_inputBody" type="hidden" name="h_body">-->
+                                            </div>
+                                            
+<!--                                            <div class="checkbox">
+                                                <label>
+                                                    <input type="checkbox"> Check me out
+                                                </label>
+                                            </div>-->
+                                            <button type= "submit"  onclick="sendMail();" class="btn btn-default">Submit</button>
+                                        </form>
+                                                         <!--actual form ends--> 
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <br/>
+                    </div>                    
+                    
+
+            </div>  
+            <div class="w3-third">
+                    <div class="w3-transparent w3-text-grey  w3-right-align " >
+                        <!--<div class="btn btn-lg btn-warning dropdown-toggle" id='b_warning'>Shared Files</div>-->
+                        <br/><br/><br/><br/><br/><br/><br/>
+                        <a href="#sendMail" data-toggle="modal" 
+                            class="btn btn-warning " 
+                            style="position: fixed;top:25%;left: 89%;
+                                font-style:normal; font-size:medium; 
+                                color : red;" >
+                                Send me Email
+                        </a>
+                        <div aria-hidden="true" role="dialog" tabindex="-1"  id="sendMail" class="modal fade">            
+                            <!--tabindex="-1"-->
+                            <div class="modal-dialog">
+                                <div class="modal-content">
+                                    <div class="modal-header">
+                                            <button aria-hidden="true" data-dismiss="modal" class="close" type="button">&times;</button>
+                                            <h4 class="modal-title" >Send me Email </h4>
+                                    </div>
+                                    <div class="modal-body">
+                                        <!--actual form--> 
+                                        <form id=sendMailForm role="form"   method="get">
+                                            <!--action="SendMailPage.html"-->
+                                            <div class="form-group">
+                                                <label for="inputEmail">Email address</label>
+                                                <input class="form-control" id="inputEmail" placeholder="Enter email" type="email" name="email" 
+                                                       value="rolandopmarcos@gmail.com"  readonly = "readonly">
+                                                <!--<input id="h_inputEmail" type="hidden" name="h_email">-->
+                                                
+                                            </div>
+                                            <div class="form-group">
+<!--                                                <label for="inputFile">File input</label>
+                                                <input id="inputFile" type="file" name="file">-->
+                                                <!--<input id="h_inputFile" type="hidden" name="h_file">-->
+                                                <label for="inputSubject">Subject</label>
+                                                <input class="form-control" id="inputSubject" name="subject" value="Viewed your Portfolio page.">
+                                                
+                                                <p class="help-block">Type your message here.</p>
+                                                <textarea id="inputBody" rows="5" cols="70" name="body"></textarea>
+                                                <!--<input id="h_inputBody" type="hidden" name="h_body">-->
+                                            </div>
+                                            
+<!--                                            <div class="checkbox">
+                                                <label>
+                                                    <input type="checkbox"> Check me out
+                                                </label>
+                                            </div>-->
+                                            <button type= "submit"  onclick="sendMail();" class="btn btn-default">Submit</button>
+                                        </form>
+                                                         <!--actual form ends--> 
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div>                    
+            </div>
+                    <!--class="w3-twothird ">-->                    
+            <div class="w3-twothird ">        
+                    <div class="form-group">
+			<div  class="col-lg-offset-9 col-lg-4">
+                            <label >Links</label><br>
+			                <a href="PortfolioPage\index.html"> View MyPortfolio Page </a> <br>
+                            <a href="frontend\index.html"> Register to App </a>
+                        </div>
+		    </div>
+
+            </div>  
+
+
+            <!-- End Right Column -->
+            </div>
+            <!--</div>-->
+        <!-- End Grid -->
+        </div>
+        
+        <!-- End Page Container -->
+
+       
+        <style>
+            .existing-name {color: #2c3e50; margin-left: 8px; font-size: 0.9em;}
+            .existing-name a {color: #0066cc; text-decoration: none;}            
+            
+            input[type="file"] {
+                position: absolute;
+                opacity: 0;
+                width: 0;
+                height: 0;
+                pointer-events: none;
+            }
+            .file-btn, .crud-btn{
+                display: inline-block;
+                padding: 6px 12px;
+                background: #007bff;
+                color: white;
+                border-radius: 4px;
+                margin-right: 8px;
+                user-select: none;
+                
+            }
+            
+            
+            .file-btn:hover {
+                background: #0056b3;
+            }
+            
+            
+            .crud-btn:hover {
+                background: #0056b3;
+            }
+            .custom-field {
+                
+                padding: 6px 8px;
+                background: #f8f9fa;
+                border: 1px solid #ccc;
+                border-radius: 4px;
+                min-width: 250px;
+            }
+            </style>
+
+        <script src="resource/js/jquery.min.js"></script>
+    	<script src="resource/js/bootstrap.min.js"></script>
+	    <script src="resource/js/my_jquery.js"></script>
+        <script src="resource/js/post.js"></script>
+
+    </body>
+
+</html>
+
+

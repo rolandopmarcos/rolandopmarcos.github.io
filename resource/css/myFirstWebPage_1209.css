@@ -1,0 +1,132 @@
+body, html {
+  height: 100%;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+* {
+  box-sizing:  border-box;
+} 
+ul {
+     list-style-type: square
+ }
+
+ h2 {
+ color: red;
+ }
+  /*class selection*/
+ .c_head{
+ font-family: cursive;
+ color: blue; /*override the blue color*/
+ font-style: italic;
+ font-size: larger;
+ font: 'bolder'
+   
+  }
+.c_cust_header{
+ font-family: cursive;
+ color: red; /*override the blue color*/
+ font-style: normal;
+ font-size: larger;
+ font: 'bolder';
+ position: static ;
+       
+  }
+
+ /*id selection*/
+ #i_head{
+ color: red;
+ 
+ }
+
+ /*element selection*/
+/* p {
+ font-variant:   small-caps;
+ 
+ color: orange; override the blue color
+ font-size: medium;
+ font: 'bold'
+ 
+ }*/
+    
+.p_font {
+    font-variant: small-caps;
+    font-style: italic;
+    font-size: smaller
+    
+    
+}
+
+.bg-image {
+  /* Full height */
+  height: 50%; 
+  
+  /* Center and scale the image nicely */
+  background-position: center;
+  background-repeat: repeat;
+  background-size: auto;
+  
+}
+/* Images used */
+.img1 { background-image: url("../Img/desert_pic.jpg"); }
+.imgDessert { background-image: url("../Img/desert_pic.jpg"); }
+.imgPhone { background-image: url("../Img/phone.jpg"); }
+/* Position text in the middle of the page/image */
+.bg-headFixed {
+  background-color: rgb(0,0,0); /* Fallback color */
+  background-color: rgba(0,0,0, 0.4); /* Black w/opacity/see-through */
+  color: white;
+/*  font-weight: bold;
+  font-size: 80px;*/
+  border:  10px solid  #f1f1f1;
+  position:  fixed ;
+/*  transform: translate(-50%, -50%);
+  z-index: 2;*/
+  padding: 20px;
+  /*text-align: center;*/
+  /*width: 100%;height: 20%;*/
+  max-width:1400px;
+  margin: 0;
+  top: 7px;
+ left: 940px;
+ right: 7px;
+ bottom: 490px;
+  resize:   none; 
+  object-fit:  cover;
+}
+
+/* Position text in the middle of the page/image */
+/*.bg-headFixed {
+  background-color: rgb(0,0,0);  Fallback color 
+  background-color: rgba(0,0,0, 0.4);  Black w/opacity/see-through 
+  color: white;
+  font-weight: bold;
+  font-size: 80px;
+  border: 10px solid #f1f1f1;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+  width: 300px;
+  padding: 20px;
+  text-align: center;
+}*/
+
+span[pos_id] { /* select 'span' with attribute 'my_id' */
+color: green;
+font-weight: normal;
+font-size: small
+}
+span[my_id=pos_span] { /* select 'span' with attribute 'my_id = m_span' */
+color: green;
+font-weight: bolder;
+font-style: normal
+}
+span[my_id=m_span2] { /* select 'span' with attribute 'my_id = m_span2' */
+color: blue;
+font-weight: bold;
+font-style: italic
+}
+
+.w3-container-default, .w3-container-primary, .w3-container-success,.w3-container-info .w3-container,.w3-panel{padding:0.01em 16px}

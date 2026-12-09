@@ -117,7 +117,7 @@ function sendMail() {
 
     
     window.location.href = "mailto:" + to + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
-
+//alert(window.location.href);
 
 //    var link = "mailto:" + email + 
 //               "?subject=" + encodeURIComponent(subject) +

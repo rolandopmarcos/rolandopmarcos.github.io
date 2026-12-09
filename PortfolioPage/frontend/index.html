@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html>
+    <body>
+		<h2> Submit Record </h2>
+		<input type="text" id="item" placeholder="Enter something"/>
+		<button onclick="sendData()"> Send to Server</button>
+		<p id="result"> </p>
+
+	  <h3>Show detail :</h3>
+      	
+		<form>
+      			
+		Find user record: <br />
+	
+		 User ID: <input type = "text" id="userid" name = "id"/>
+         User: <input type = "text" id="user" name = "user"/> <br>
+         User Name: <input type = "text" id="username" name = "name"/>
+		 Password: <input type = "text" id="userpassword" name = "password"/>
+		 Profession: <input type = "text" id="userprofession" name = "profession"/>
+		 <button type = "button" onClick="findData()" id="btnFetchUser" > Find User record</button>
+                 <button type = "button" onClick="deleteData()" id="btnDeleteUser" > Delete User record</button>
+		 
+		 <p id="outputUserFound"> </p>
+		</form>
+
+ 	  <form action = "/process_get" method = "GET">
+         First Name: <input type = "text" name = "first_name">  <br>
+         Last Name: <input type = "text" name = "last_name">
+         <input type = "submit" value = "Submit(Get)">
+
+      </form>
+
+	  <form action = "/process_post" method = "POST">
+         First Name: <input type = "text" name = "first_name">  <br>
+         Last Name: <input type = "text" name = "last_name">
+         <input type = "submit" value = "Submit(Post)">
+
+      </form>
+
+  	  <form action = "/addUser" method = "POST">
+		
+		
+         User: <input type = "text" name = "user"> <br>
+         User Name: <input type = "text" name = "name">
+		 Password: <input type = "text" name = "password">
+		 Profession: <input type = "text" name = "profession">
+		 User ID: <input type = "text" name = "id">
+         <input type = "submit" value = "Add to User file">
+		<p id="outputAddUser"> </p>
+		
+		
+      </form>
+
+		
+
+
+	  <h3>File Upload:</h3>
+      Select a file to upload: <br />
+	  <form action="/upload" method="post" enctype="multipart/form-data">
+  		<input type="file" name="file" size="50"/>
+  		<button type="submit" value = "Upload File" >Upload</button>
+	  </form>
+
+	  <h3>Users Upload:</h3>
+		Select a JSON file to upload: <br />
+		<input type="file" id="fileInput" />
+		<button onclick="handleUpload()">Upload (Send to Server)</button>
+		<p id="output"> </p>
+
+		<h3>Get Users from the Server :</h3>
+		Select a JSON file to upload: <br />
+		<button onclick="getUsers()"> (Get Users from Server)</button>
+		<p id="outputUsers"> </p>
+
+		<script>
+    	   //replace eoth your render backend url 
+           //const BACKEND_URL = "http://localhost:3000/";
+                    const BACKEND_URL = "";
+//          const BACKEND_URL = "https://your-backend-name.onrender.com";
+				//const user = document.getElementById("user").value;
+                    const idField = document.getElementById("userid");				
+                    const userField = document.getElementById("user");
+                    const nameField = document.getElementById("username");
+                    const passwordField = document.getElementById("userpassword");
+                    const professionField = document.getElementById("userprofession");
+                    const outputUserFoundField = document.getElementById("outputUserFound");
+                    const btnfetchUserField = document.getElementById("btnFetchUser");
+                    const btndeleteUserField = document.getElementById("btnDeleteUser");
+			/*
+			btnfetchUserField.addEventListener('click', async (e) => {
+					alert('click event');
+                                        e.preventDefault();
+					const enteredId = idField.value.trim();
+					if (!enteredId) return alert('Enter ID first.');
+					try {
+						alert(`res${BACKEND_URL}/${idField.value.trim()}`);
+						const res = await fetch(`${BACKEND_URL}/${enteredId}`);		
+						if (!res.ok) 
+					    	{ alert('!res.ok');
+							throw new Error(`Server error: ${res.status}`);}
+						else
+						{
+							alert('res.status ' + res.status);}
+	
+						const data =  await res.json(); 
+						//if (err) throw err; //new Error(`Server error: ${res.status}`);	
+						alert('data.success ' );
+						alert('data.success '+ data.success);
+						if (data.success) {
+							alert(data.success + ' ' + 
+							data.user + ' ' +
+						    data.username + ' ' +
+						    data.userpassword + ' ' + 
+						    data.userprofession + ' ');	
+						
+							userField.value = data.user;
+							nameField.value = data.username;
+							passwordField.value = data.userpassword;
+							professionField.value = data.userprofession;
+						
+							//idField.value = data.id;
+							alert(data.success + ' ' + 
+							data.user + ' ' +
+						    data.username + ' ' +
+						    data.userpassword + ' ' + 
+						    data.userprofession + ' ');	
+
+						}
+						else {
+							//idField.value = data.id;
+							alert('!' || data.message);
+						}
+	
+					}	
+					catch (err) {
+						document.getElementById("outputUserFound").textContent = "Error: " + err + " " ;
+						alert('outerror' + "Error: " + err + " ");
+					}
+
+			})
+*/			
+
+
+
+                    async function sendData() {
+			const value = document.getElementById("item").value;
+			try {
+                            const res = await fetch(`${BACKEND_URL}/save-record`, 
+				{
+                                method: "POST",
+				headers: {"Content-Type": "application/json"}, 
+				body: JSON.stringify({content: value}) 
+				});
+
+                            const data = await res.json(); // now safe
+                            document.getElementById("result").textContent = data.message;
+
+			}	
+			catch (err) {
+				document.getElementById("result").textContent = "Error: " + err + " " + JSON.stringify({content: value});
+				}
+	   		}
+
+                    async function findData() {
+
+			try {
+//                          alert(`res${BACKEND_URL}/${idField.value.trim()}`);
+                            const res = await fetch(`${BACKEND_URL}/${idField.value.trim()}`);		
+                            /*
+                            if (!res.ok) 
+                                { alert('!res.ok');
+                                	throw new Error(`Server error: ${res.status} `);}
+                            else
+				{
+            */
+                                    const data =  await res.json(); 
+					//if (err) throw err; //new Error(`Server error: ${res.status}`);	
+                                    if (data.success) {
+					userField.value = data.user;
+					nameField.value = data.name;
+					passwordField.value = data.password;
+					professionField.value = data.profession;
+						//idField.value = data.id;
+					}
+                                    else {
+						/*
+						userField.value = '';
+						nameField.value = '';
+						passwordField.value = '';
+						professionField.value = '';
+						*/
+						//idField.value = data.id;
+					//alert(data.success || 'no data found.');
+                                        throw new Error(`Data error: ${data.message} `);
+					}
+	
+				//}
+                        } //try	
+			catch (err) {
+                            document.getElementById("outputUserFound").textContent = "Error1: " + err + " " ;
+//                          alert('outerror' + "Error: " + err + " ");
+				}
+                    }
+
+                    async function deleteData() {
+
+			try {
+                          //alert(`res${BACKEND_URL}/deleteUser/${idField.value.trim()}`);
+                            const res = await fetch(`${BACKEND_URL}/deleteUser/${idField.value.trim()}`);		
+                            /*
+                            if (!res.ok) 
+                                { alert('!res.ok');
+                                	throw new Error(`Server error: ${res.status}`);}
+                            else
+                		{
+                            */
+                                    const data =  await res.json(); 
+					//if (err) throw err; //new Error(`Server error: ${res.status}`);	
+                                    if (data.success) {
+					userField.value = '';
+					nameField.value = '';
+					passwordField.value = '';
+					professionField.value = '';
+					idField.value = '';
+					}
+                                    else {
+						/*
+						userField.value = '';
+						nameField.value = '';
+						passwordField.value = '';
+						professionField.value = '';
+						*/
+						//idField.value = data.id;
+					//alert(data.success || 'no data found.');
+                                        throw new Error(`Data error: ${data.message} `);
+					}
+	
+				//}
+                        } //try	
+			catch (err) {
+                            document.getElementById("outputUserFound").textContent = "Error: " + err + " " ;
+//                          alert('outerror' + "Error: " + err + " ");
+				}
+                    }
+
+                    async function handleUpload() {
+  			const file = document.getElementById('fileInput').files[0];
+  			if (!file) {
+                            alert("Please select a file first.");
+                            return;
+  			}
+
+  			try {
+                            const text = await file.text();          // read file content
+                            const records = JSON.parse(text);        // parse JSON
+
+			//alert("records  " + records.count);
+
+                            const response = await fetch(`${BACKEND_URL}/save-users`, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify(records)
+                            });
+
+                            const result = await response.json();
+                                console.log("Server response:", result);
+/*
+			alert(result.count 
+  ? `Uploaded ${result.count} records successfully`
+  : `Error: ${result.error || "Unexpected response"}`);
+*/
+
+
+                            console.log(result);
+                            // Render updated data in a table
+                            const outputDiv = document.getElementById('output');
+                            let html = `<h3>${result.message} ${result.count}</h3>`;
+                            html += `<table border=".5" cellpadding="3">
+                                <tr><th>User</th><th>Name</th><th>Password</th><th>Profession</th><th>ID</th></tr>`;
+                            for (const key in result.data) {
+                                    const user = result.data[key];
+                                html += `<tr>
+                                        <td>${key}</td>
+                                        <td>${user.name}</td>
+                                        <td>${user.password}</td>
+                                        <td>${user.profession}</td>
+                                        <td>${user.id}</td>
+                                        </tr>`;
+                                    }
+                                html += `</table>`;
+                                outputDiv.innerHTML = html;
+                                alert(`Uploaded ${result.count} records successfully`);
+                            } catch (err) {
+                                console.error("Upload error:", err);
+                                alert("Error uploading file: " + err.message);
+                                }
+                    }
+
+                    async function getUsers() {
+                        
+  			try {
+                            const response = await fetch(`${BACKEND_URL}/listUsers`, {
+                            method: 'GET',
+                            headers: { 'Content-Type': 'application/json' }
+
+      				
+    			});
+
+                            const result = await response.json();
+                            console.log("Server response:", result);
+
+
+                            console.log(' result ' + result);
+                                // Render updated data in a table
+                            const outputDiv = document.getElementById('outputUsers');
+                            let html = `<h3>${result.message} ${result.count}</h3>`;
+                            html += `<table border=".5" cellpadding="3">
+                                    <tr><th>User</th><th>Name</th><th>Password</th><th>Profession</th><th>ID</th></tr>`;
+                                for (const key in result.data) {
+                                    const user = result.data[key];
+                                    html += `<tr>
+                		 	<td>${key}</td>
+                 			<td>${user.name}</td>
+                 			<td>${user.password}</td>
+                 			<td>${user.profession}</td>
+                 			<td>${user.id}</td>
+                                    </tr>`;	
+                                }
+                            html += `</table>`;
+                            outputDiv.innerHTML = html;
+
+                            alert(`Retrieved ${result.count} records successfully`);
+                        } catch (err) {
+                            console.error("Load error:", err);
+                            alert("Error reading file: " + err.message);
+  			}
+		}
+
+		</script>
+
+    </body>
+</html>
+
+
