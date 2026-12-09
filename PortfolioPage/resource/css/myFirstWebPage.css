@@ -72,19 +72,19 @@ ul {
 .imgDessert { background-image: url("../Img/desert_pic.jpg"); }
 .imgPhone { background-image: url("../Img/phone.jpg"); }
 /* Position text in the middle of the page/image */
-.bg-headFixed {
-  background-color: rgb(0,0,0); /* Fallback color */
-  background-color: rgba(0,0,0, 0.4); /* Black w/opacity/see-through */
+/*.bg-headFixed {
+  background-color: rgb(0,0,0);  Fallback color 
+  background-color: rgba(0,0,0, 0.4);  Black w/opacity/see-through 
   color: white;
-/*  font-weight: bold;
-  font-size: 80px;*/
+  font-weight: bold;
+  font-size: 80px;
   border:  10px solid  #f1f1f1;
   position:  fixed ;
-/*  transform: translate(-50%, -50%);
-  z-index: 2;*/
+  transform: translate(-50%, -50%);
+  z-index: 2;
   padding: 20px;
-  /*text-align: center;*/
-  /*width: 100%;height: 20%;*/
+  text-align: center;
+  width: 100%;height: 20%;
   max-width:1400px;
   margin: 0;
   top: 7px;
@@ -93,25 +93,26 @@ ul {
  bottom: 490px;
   resize:   none; 
   object-fit:  cover;
-}
+}*/
 
 /* Position text in the middle of the page/image */
-/*.bg-headFixed {
-  background-color: rgb(0,0,0);  Fallback color 
-  background-color: rgba(0,0,0, 0.4);  Black w/opacity/see-through 
+/* Position text in the middle of the page/image */
+.bg-headFixed {
+  background-color: rgb(0,0,0);  /*Fallback color  */
+  background-color: rgba(0,0,0, 0.4);  /*Black w/opacity/see-through */
   color: white;
   font-weight: bold;
-  font-size: 80px;
+  font-size: 12px; /*80*/
   border: 10px solid #f1f1f1;
   position: fixed;
-  top: 50%;
-  left: 50%;
+  top: 10%;
+  left: 85%;
   transform: translate(-50%, -50%);
   z-index: 2;
-  width: 300px;
+  width: 400px;
   padding: 20px;
   text-align: center;
-}*/
+}
 
 span[pos_id] { /* select 'span' with attribute 'my_id' */
 color: green;
@@ -130,3 +131,10 @@ font-style: italic
 }
 
 .w3-container-default, .w3-container-primary, .w3-container-success,.w3-container-info .w3-container,.w3-panel{padding:0.01em 16px}
+
+.pre-scrollable {
+  max-height: 1000px;
+  
+  overflow-y: scroll;
+  overflow-x: clip;
+}
